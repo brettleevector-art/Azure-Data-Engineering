@@ -1,0 +1,297 @@
+# Azure Data Engineering – Practical Assignments
+
+This repository documents hands-on assignments completed while learning Microsoft Azure Data Engineering, covering Azure resources, Azure Data Factory pipelines, data movement, and data transformations.
+
+## 1. Azure Portal
+
+Introduction to the Microsoft Azure Portal and its cloud environment.
+
+**Azure Portal Welcome Screen**  
+Initial access to the Azure Portal environment.
+
+![Azure Portal](<Azure_portal/1_Azure_Portal_welcome_screen.png>)
+
+## 2. Copy Data – Azure Data Factory
+
+Created and executed an Azure Data Factory Copy Data pipeline, configuring source and sink connections, publishing the pipeline, and working with triggers.
+
+**1. Source and Sink Configuration**  
+Overview of the source and destination configured for the Copy Data workflow.
+
+![Source and Sink](<Copy_Data/1_source_and_sink_for_copy_data.png>)
+
+**2. Source File Upload**  
+Uploaded the input files used by the Copy Data pipeline.
+
+![Source Files](<Copy_Data/2_uploaded_files_in_source.png>)
+
+**3. Creating the Copy Data Pipeline**  
+Created a new pipeline to perform the data transfer.
+
+![Creating Pipeline](<Copy_Data/3_creating_copydatapipeline.png>)
+
+**4. Connecting the Source Dataset**  
+Configured the source connection using the required dataset.
+
+![Source Dataset Connection](<Copy_Data/4_connecting_source_to_DS.png>)
+
+**5. Connecting the Sink Dataset**  
+Configured the destination dataset for the copied data.
+
+![Sink Dataset Connection](<Copy_Data/5_connection_ds_to_sink.png>)
+
+**6. Pipeline Debug Execution**  
+Ran the pipeline in Debug mode to test the configured workflow.
+
+![Debug Execution](<Copy_Data/6_debug_ran_succesfully.png>)
+
+**7. Copy Data Output**  
+Verified the data transferred to the destination.
+
+![Copy Data Result](<Copy_Data/7_copydata_result_in_sink.png>)
+
+**8. Publishing the Pipeline**  
+Published the configured pipeline in Azure Data Factory.
+
+![Publishing Pipeline](<Copy_Data/8_publishng_piepline.png>)
+
+**9. Creating a Trigger**  
+Configured a trigger to automate pipeline execution.
+
+![Trigger Created](<Copy_Data/9_trigger_created.png>)
+
+**10. Trigger Execution**  
+Verified the trigger execution.
+
+![Trigger Execution](<Copy_Data/10_trigger_ran.png>)
+
+**11. Pipeline Execution**  
+Checked the pipeline run initiated through the configured workflow.
+
+![Pipeline Execution](<Copy_Data/11_pipeline_ran.png>)
+
+**12. Creating a Tumbling Window Trigger**  
+Configured a tumbling window trigger for scheduled pipeline execution.
+
+![Tumbling Trigger Created](<Copy_Data/12_tumbtrug_created.png>)
+
+**13. Tumbling Window Trigger Execution**  
+Verified the execution of the tumbling window trigger.
+
+![Tumbling Trigger Execution](<Copy_Data/13_tumb_trigger_ran.png>)
+
+## 3. Copy Data – SQL to Blob Storage
+
+Created an EmployeeData table in SQL and configured an Azure Data Factory pipeline to transfer data to Blob Storage.
+
+**1. SQL Database Query Editor**  
+Accessed the SQL query editor to prepare the database operations.
+
+![SQL Query Editor](<CopyData_SQL_To_Blob/1_sql_db_queryeditor.png>)
+
+**2. Creating EmployeeData Table**  
+Created the EmployeeData table in the SQL database.
+
+![Creating EmployeeData Table](<CopyData_SQL_To_Blob/2_creating_employeedata_table.png>)
+
+**3. Creating the Pipeline**  
+Created an Azure Data Factory pipeline for the SQL-to-Blob data transfer.
+
+![Creating Pipeline](<CopyData_SQL_To_Blob/3_creating_pipeline.png>)
+
+**4. Pipeline Execution**  
+Executed the pipeline to transfer data from SQL to Blob Storage.
+
+![Pipeline Execution](<CopyData_SQL_To_Blob/4_pipeline_execution.png>)
+
+**5. Verifying the Transferred Data**  
+Checked the destination to verify the data transfer.
+
+![Output Verification](<CopyData_SQL_To_Blob/5_verifying.png>)
+
+**6. Data Preview**  
+Previewed the output data stored in the destination.
+
+![Data Preview](<CopyData_SQL_To_Blob/6_preview.png>)
+
+## 4. Mapping Data Flows – Data Transformation
+
+Worked with Azure Data Factory Mapping Data Flows to perform filtering, sorting, derived column calculations, column selection, and sink configuration.
+
+### Data Flow 1
+
+**1. Creating a New Pipeline**  
+Created the pipeline that will execute the Mapping Data Flow.
+
+![Creating Pipeline](<Data_Flow/1_new_pipeline.png>)
+
+**2. Creating a Data Flow Canvas**  
+Opened a new Mapping Data Flow canvas for transformation configuration.
+
+![Data Flow Canvas](<Data_Flow/2_new_df_canvas.png>)
+
+**3. Connecting the Source**  
+Configured the source from which the data will be read.
+
+![Connecting Source](<Data_Flow/3_connecting_to_source.png>)
+
+**4. Configuring the Filter Transformation**  
+Set up a Filter transformation to apply conditions to incoming records.
+
+![Filter Configuration](<Data_Flow/4_setting_up_filter.png>)
+
+**5. Connecting the Filter Transformation**  
+Connected the Filter transformation to the data flow.
+
+![Filter Connection](<Data_Flow/5_filter_connected.png>)
+
+**6. Configuring the Sort Transformation**  
+Configured sorting of records by age in descending order.
+
+![Sort by Age Descending](<Data_Flow/6_connecting_a_sort(age descending).png>)
+
+**7. Configuring the Sink**  
+Added the destination sink to the data flow.
+
+![Sink Connection](<Data_Flow/7_connecting_a_sink.png>)
+
+**8. Adding the Data Flow Activity**  
+Integrated the Mapping Data Flow into the pipeline.
+
+![Adding Data Flow Activity](<Data_Flow/8_adding_df_activity_to_pipeline.png>)
+
+**9. Data Flow Execution**  
+Verified the successful execution of the pipeline.
+
+![Data Flow Execution](<Data_Flow/9_df_run_succeeded.png>)
+
+**10. Sink Lineage View**  
+Inspected the data flow lineage leading to the sink.
+
+![Sink Lineage View](<Data_Flow/10_sink_lineage_view.png>)
+
+**11. Blob Output Verification**  
+Checked the generated output in Blob Storage.
+
+![Blob Output Verification](<Data_Flow/11_verfying_blob_output.png>)
+
+### Data Flow 2
+
+Configured another Mapping Data Flow using Derived Column, Select, and Sort transformations.
+
+**12. Creating a New Data Flow Canvas**  
+Created a second Mapping Data Flow for additional transformations.
+
+![New Data Flow Canvas](<Data_Flow/12_creating_new_df_canvas.png>)
+
+**13. Derived Column – Salary Update**  
+Configured a Derived Column transformation to update salary values.
+
+![Derived Column Salary Update](<Data_Flow/13_derived_column(salary_update).png>)
+
+**14. Derived Column Data Preview**  
+Previewed the output of the derived salary column.
+
+![Derived Column Data Preview](<Data_Flow/14_derived_column(data_preview).png>)
+
+**15. Select Transformation**  
+Applied a Select transformation to configure the columns retained in the output.
+
+![Select Transformation](<Data_Flow/15_applying_select.png>)
+
+**16. Sorting by Salary Descending**  
+Configured the Sort transformation to arrange records by salary in descending order.
+
+![Sorting by Salary Descending](<Data_Flow/16_sorting_rows(salary_descending).png>)
+
+**17. Sink Configuration**  
+Configured the destination for the transformed data.
+
+![Sink Configuration](<Data_Flow/17_setting_up_sink.png>)
+
+**18. Data Flow Activity in Pipeline**  
+Added the second Data Flow as an activity within the pipeline.
+
+![Data Flow Activity in Pipeline](<Data_Flow/18_df2_activity_inpipline.png>)
+
+**19. Data Flow Execution**  
+Verified the successful execution of the second Data Flow.
+
+![Data Flow Execution](<Data_Flow/19_df2_succeeded.png>)
+
+**20. Sink Verification**  
+Verified the output generated by the second Data Flow.
+
+![Sink Verification](<Data_Flow/20_sink_verification.png>)
+
+## 5. Mapping Data Flows – Join Transformations
+
+Created two SQL tables and integrated their data using multiple sources and a Join transformation in Azure Data Factory Mapping Data Flows.
+
+**1. Creating Two SQL Tables**  
+Created the two tables required for the data integration exercise.
+
+![Creating Two Tables](<Data_flow_joins/1_creatingTwo_tables.png>)
+
+**2. Configuring the Required Datasets**  
+Created and configured the datasets required to access both tables.
+
+![Configuring Datasets](<Data_flow_joins/2_creating_the_required_DSs.png>)
+
+**3. Configuring Two Data Sources**  
+Added both source datasets to the Mapping Data Flow.
+
+![Configuring Two Sources](<Data_flow_joins/3_configuring_two-sources_in_DF.png>)
+
+**4. Setting Up the Join Transformation**  
+Configured the Join transformation to combine records from both sources.
+
+![Join Transformation](<Data_flow_joins/4_setting_up_the_join.png>)
+
+**5. Select Transformation**  
+Applied a Select transformation to configure the columns in the joined output.
+
+![Select Transformation](<Data_flow_joins/5_select_transformation.png>)
+
+**6. Sink Configuration**  
+Configured the destination for the joined data.
+
+![Sink Configuration](<Data_flow_joins/6_setting_up_sink.png>)
+
+**7. Data Flow Pipeline**  
+Integrated the Join-based Mapping Data Flow into a pipeline.
+
+![Data Flow Pipeline](<Data_flow_joins/7_df_pipeline.png>)
+
+**8. Pipeline Execution**  
+Executed the pipeline containing the Join transformation.
+
+![Pipeline Execution](<Data_flow_joins/8_pipeline_execution.png>)
+
+**9. Sink Verification**  
+Verified the output generated by the Join transformation.
+
+![Sink Verification](<Data_flow_joins/9_verifying_sink.png>)
+
+## 6. Azure Resource Groups
+
+Created and explored Azure Resource Groups to understand how cloud resources are organised and managed.
+
+**1. Creating a Resource Group**  
+Created a Resource Group in the Azure environment.
+
+![Resource Group Created](<Resourse_group/1_Resource_Group_created.png>)
+
+**2. Resource Group Listing**  
+Viewed the available Resource Groups in the Azure Portal.
+
+![Resource Group List](<Resourse_group/2_resource_group_list.png>)
+
+**3. Resources Within a Resource Group**  
+Inspected the resources associated with the created Resource Group.
+
+![Resources in Resource Group](<Resourse_group/3_Resources_in_Resource_Group.png>)
+
+---
+
+**Author:** Brettlee 
