@@ -390,4 +390,64 @@ Verified the successful execution of the SCD Type 1 pipeline after modifying the
 ![SCD Type 1 Execution Success](SCD_type1_activity/13_scdtype1_execution_success.png)
 
 ---
+## 8. Azure Data Factory – Execute Pipeline, Fail, and Wait Activities
+
+Explored Azure Data Factory control flow activities to understand pipeline orchestration, execution monitoring, failure handling, and execution delays.
+
+### Implementation Workflow
+
+#### 1. Resource Setup
+
+**1. Creating Azure Resources**
+
+Created the resources required for the pipeline activity implementation.
+
+![Creating Resources](Execute_pipeline_fail_and_wait_activity/1_created_resources.png)
+
+#### 2. Pipeline Creation and Execution
+
+**2. Creating and Executing a Pipeline**
+
+Created a pipeline and verified its successful execution before integrating it with another pipeline.
+
+![Pipeline Execution](Execute_pipeline_fail_and_wait_activity/2_made_a_pipeline_it_executed_scuccesfully.png)
+
+**3. Configuring the Execute Pipeline Activity**
+
+Added an Execute Pipeline activity and connected it to the previously created pipeline to enable pipeline-to-pipeline execution.
+
+![Execute Pipeline Activity](Execute_pipeline_fail_and_wait_activity/3_created_execute_pipeline_activity_connected_to_previous_pipeline.png)
+
+**4. Inspecting Execute Pipeline Input**
+
+Used the Debug view to inspect the input configuration of the Execute Pipeline activity.
+
+![Execute Pipeline Input](Execute_pipeline_fail_and_wait_activity/4_execute_pipeline_input_debug.png)
+
+**5. Inspecting Execute Pipeline Output**
+
+Reviewed the activity's debug output to examine the result of the pipeline execution.
+
+![Execute Pipeline Output](Execute_pipeline_fail_and_wait_activity/5_execute_pipeline_output_debug.png)
+
+#### 3. Failure Handling and Wait Activity
+
+**6. Configuring the Fail Activity**
+
+Added a Fail activity to the failure branch to explicitly terminate pipeline execution when the failure path is triggered.
+
+![Fail Activity](Execute_pipeline_fail_and_wait_activity/6_fail_activity_on_failure_branch.png)
+
+**7. Connecting the Wait Activity**
+
+Added a Wait activity to the pipeline workflow to introduce a configurable execution delay.
+
+![Wait Activity](Execute_pipeline_fail_and_wait_activity/7_connecting_wait_activity.png)
+
+**8. Testing Pipeline Failure**
+
+Introduced a failure during pipeline execution to test the Execute Pipeline workflow and observe its failure behaviour.
+
+![Pipeline Failure Testing](Execute_pipeline_fail_and_wait_activity/8_forcefailed_the_pipeline_to_see_if_execute_pipeline_works.png)
+
 **Author:** Brettlee 
