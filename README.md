@@ -293,5 +293,101 @@ Inspected the resources associated with the created Resource Group.
 ![Resources in Resource Group](<Resourse_group/3_Resources_in_Resource_Group.png>)
 
 ---
+## 7. Slowly Changing Dimension (SCD) Type 1 – Azure Data Factory
 
+Implemented a Slowly Changing Dimension (SCD) Type 1 workflow using Azure Data Factory Mapping Data Flows, Azure Blob Storage, and Azure SQL Database.
+
+The workflow reads source data from Blob Storage, applies row-level operations using the Alter Row transformation, and writes the changes to a SQL database.
+
+**SCD Type 1:** Updates existing records in place by replacing previous attribute values with new values. It does not maintain historical versions of changed records.
+
+### Implementation Workflow
+
+#### 1. Azure Resource and Database Setup
+
+**1. Creating Azure Resources**
+
+Set up the Azure resources required for the SCD Type 1 implementation.
+
+![Creating Azure Resources](SCD_type1_activity/1_creating_resources.png)
+
+**2. Creating the SQL Database Table**
+
+Created the target table in Azure SQL Database to store the incoming data.
+
+![SQL Database Table](SCD_type1_activity/2_created_table_in_sqldb.png)
+
+**3. Uploading Source Data to Blob Storage**
+
+Uploaded the source dataset to an Azure Blob Storage container.
+
+![Source Data in Blob Container](SCD_type1_activity/3_uploaded_data_in_container.png)
+
+#### 2. Source and Destination Configuration
+
+**4. Creating Blob Storage Dataset and Linked Service**
+
+Configured the Blob Storage dataset and linked service to access the source data.
+
+![Blob Dataset and Linked Service](SCD_type1_activity/4_created_the_Blob_DS_and_LS_to_fetch_Data.png)
+
+**5. Creating SQL Dataset and Linked Service**
+
+Configured the SQL dataset and linked service to connect to the target database.
+
+![SQL Dataset and Linked Service](SCD_type1_activity/5_created_SQL_DS_and_LS_to_store_the_chnanges.png)
+
+**6. Connecting the Blob Storage Source**
+
+Connected the configured Blob Storage dataset as the source in the Mapping Data Flow.
+
+![Connecting Blob Source](SCD_type1_activity/6_connecting_to_DS_Blob_from_Source.png)
+
+#### 3. Data Transformation and Pipeline Execution
+
+**7. Configuring the Alter Row Transformation**
+
+Added the Alter Row transformation to define row-level operations for processing changes in the source data.
+
+![Alter Row Transformation](SCD_type1_activity/7_alter_row_actitvity.png)
+
+**8. Connecting the SQL Sink**
+
+Configured the SQL database as the sink to receive the processed data and changes.
+
+![Connecting SQL Sink](SCD_type1_activity/8_connected_to_sink.png)
+
+**9. Initial Pipeline Execution**
+
+Executed the pipeline to process the source data through the configured SCD Type 1 workflow.
+
+![Initial Pipeline Execution](SCD_type1_activity/9_pipeline_ran.png)
+
+**10. Verifying the Database Output**
+
+Checked the target SQL database to verify that the pipeline output was written to the table.
+
+![SQL Database Output](SCD_type1_activity/10_output_is_in_db.png)
+
+#### 4. Testing SCD Type 1 Update Behaviour
+
+**11. Modifying the Source Data**
+
+Changed records in the source dataset to test how the SCD Type 1 workflow handles updated source values.
+
+![Modified Source Data](SCD_type1_activity/11_made_changes_in_source_to_see_scdtype1_execution.png)
+
+**12. Re-executing the Pipeline**
+
+Ran the pipeline again to process the modified source data.
+
+![Second Pipeline Execution](SCD_type1_activity/12_pipeline_ran_again.png)
+
+**13. Verifying SCD Type 1 Execution**
+
+Verified the successful execution of the SCD Type 1 pipeline after modifying the source data.
+
+![SCD Type 1 Execution Success](SCD_type1_activity/13_scdtype1_execution_success.png)
+
+---
 **Author:** Brettlee 
