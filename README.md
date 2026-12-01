@@ -450,4 +450,54 @@ Introduced a failure during pipeline execution to test the Execute Pipeline work
 
 ![Pipeline Failure Testing](Execute_pipeline_fail_and_wait_activity/8_forcefailed_the_pipeline_to_see_if_execute_pipeline_works.png)
 
+---
+
+## 9. Azure Data Factory – Get Metadata Activity
+
+Explored the Get Metadata activity in Azure Data Factory to retrieve information about files and folders in Azure Blob Storage. Used the Child Items field to retrieve the items within the configured Blob location and connected the activity to a Set Variable activity.
+
+### Implementation Workflow
+
+#### 1. Configuring the Get Metadata Activity
+
+**1. Adding Get Metadata to the Pipeline**
+
+Added the Get Metadata activity to an Azure Data Factory pipeline.
+
+![Get Metadata Activity](Get_MetaData/1_loading_get_metadata_in_pipeline.png)
+
+**2. Configuring the Blob Storage Dataset**
+
+Configured the Blob Storage dataset as the source for the Get Metadata activity.
+
+![Configuring Blob Storage](Get_MetaData/2_Setting_up_the_blob.png)
+
+**3. Selecting the Child Items Field**
+
+Selected the Child Items field in the Get Metadata activity to retrieve the items available within the configured Blob location.
+
+![Child Items Field](Get_MetaData/3_field_list_set_to_child_item.png)
+
+#### 2. Connecting the Set Variable Activity
+
+**4. Connecting Get Metadata to Set Variable**
+
+Connected the Get Metadata activity to a Set Variable activity to use the metadata output in the pipeline.
+
+![Connecting Set Variable](Get_MetaData/4_connecting_get_metadata_to_set_variable.png)
+
+**5. Configuring the Variable Expression**
+
+Configured the variable expression to reference the Child Items output from the Get Metadata activity.
+
+![Variable Expression](Get_MetaData/5_setting_variable_expression_for_Child_item.png)
+
+#### 3. Pipeline Execution and Verification
+
+**6. Debug Output**
+
+Executed the pipeline in Debug mode and inspected the activity output to verify the retrieved metadata.
+
+![Get Metadata Debug Output](Get_MetaData/6_debug_output.png)
+
 **Author:** Brettlee 
