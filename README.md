@@ -500,4 +500,140 @@ Executed the pipeline in Debug mode and inspected the activity output to verify 
 
 ![Get Metadata Debug Output](Get_MetaData/6_debug_output.png)
 
+---
+
+## 10. Azure Data Factory – Incremental Loading Using Watermark
+
+Implemented an incremental data loading pipeline using watermark values to identify and load newly added or updated records. Used Lookup activities to retrieve the previous and latest watermark values, a Copy Data activity to transfer the required records, and a Stored Procedure activity to update the watermark table.
+
+### Implementation Workflow
+
+#### 1. Creating Resources and Database Tables
+
+**1. Creating the Resource Group and Required Azure Resources**
+
+Created the resource group and the Azure resources required for the incremental loading implementation.
+
+![Creating Resources](incremental_loading_with_watermark/1_created_resoure_group_and_resources_needed.png)
+
+**2. Creating the Database and Required Tables**
+
+Created the database and the tables required for the incremental loading pipeline.
+
+![Database and Tables](incremental_loading_with_watermark/2_made_db_and_the_tables_needed.png)
+
+**3. Creating the Person and Watermark Tables**
+
+Created the Person table to store employee records and the Watermark table to maintain the watermark value. Also created a stored procedure for updating the watermark.
+
+![Person and Watermark Tables](incremental_loading_with_watermark/3_created_two_tables_person_table_and_watermark_table_to_do_incremental_loading_and_a_stored_procedure.png)
+
+#### 2. Configuring the Incremental Loading Pipeline
+
+**4. Creating the Old Watermark Lookup Activity**
+
+Added a Lookup activity to retrieve the previously stored watermark value.
+
+![Old Watermark Lookup](incremental_loading_with_watermark/4_made_pipeline_and_lookup_old.png)
+
+**5. Creating the New Watermark Lookup Activity**
+
+Added another Lookup activity to retrieve the latest watermark value from the source.
+
+![New Watermark Lookup](incremental_loading_with_watermark/5_created_lookupnew_activity.png)
+
+**6. Configuring the Copy Data Activity**
+
+Created the Copy Data activity to transfer records falling within the selected watermark range.
+
+![Copy Data Activity](incremental_loading_with_watermark/6_created_copydaata.png)
+
+**7. Configuring the Stored Procedure Activity**
+
+Configured the Stored Procedure activity to update the watermark value after the data loading process.
+
+![Stored Procedure Settings](incremental_loading_with_watermark/7_stored_procedure_settings.png)
+
+#### 3. Execution and Verification
+
+**8. Preparing New Data for Incremental Loading**
+
+Added new records to the source table to test the incremental loading process.
+
+![New Source Data](incremental_loading_with_watermark/8_created_data_to_insert_to_checK_incremental_load.png)
+
+**9. Successful Pipeline Execution**
+
+Executed the incremental loading pipeline and verified successful execution.
+
+![Pipeline Execution](incremental_loading_with_watermark/9_pipeline_ran_successfully.png)
+
+**10. Checking the Output**
+
+Inspected the pipeline output after execution.
+
+![Checking Output](incremental_loading_with_watermark/10_checking-output.png)
+
+**11. Verifying the Target Table**
+
+Verified that the target table received the new records through incremental loading.
+
+![Target Table Updated](incremental_loading_with_watermark/11_table_got_the_new_values.png)
+
+**12. Verifying the Updated Watermark**
+
+Checked the Watermark table to confirm that the watermark value was updated.
+
+![Updated Watermark](incremental_loading_with_watermark/12_watermark_table_updated.png)
+
+---
+
+## 11. Azure Data Factory – Self-hosted Integration Runtime
+
+Explored the Self-hosted Integration Runtime in Azure Data Factory to connect to a locally hosted SQL Server database and transfer data to a cloud Lakehouse destination using a Copy Data activity.
+
+### Implementation Workflow
+
+#### 1. Configuring the Self-hosted Integration Runtime
+
+**1. Creating the SQL Server Dataset and Linked Service**
+
+Created a SQL Server dataset and linked service connected to the locally hosted Integration Runtime and the database created in SQL Server.
+
+![SQL Server Dataset and Linked Service](trying_self_hosted_IR/1_creating_DS_SQL_server_and_LS_which_is_connected_to_local_hosted_Integration_runtime_with_db-created_in_sql_server.png)
+
+#### 2. Creating and Configuring the Pipeline
+
+**2. Creating the Pipeline and Copy Data Activity**
+
+Created an Azure Data Factory pipeline and added a Copy Data activity.
+
+![Pipeline and Copy Data Activity](trying_self_hosted_IR/2_pipeline_created_and_dropped_in_copydata_activity.png)
+
+**3. Configuring the Source with Self-hosted Integration Runtime**
+
+Configured the Copy Data source to connect to the locally hosted SQL Server through the Self-hosted Integration Runtime.
+
+![Source Configuration](trying_self_hosted_IR/3_source_set_to_the_local_IR.png)
+
+**4. Configuring the Cloud Lakehouse Sink**
+
+Configured the destination sink using the cloud Lakehouse dataset.
+
+![Lakehouse Sink Configuration](trying_self_hosted_IR/4_sink_set_to_cloud_lakehouse-dataset.png)
+
+#### 3. Execution and Verification
+
+**5. Successful Pipeline Execution**
+
+Ran the pipeline and verified that the Copy Data activity executed successfully.
+
+![Pipeline Execution](trying_self_hosted_IR/5_pipeline_ran_successfully.png)
+
+**6. Process Logic**
+
+Documented the overall process logic used in the Self-hosted Integration Runtime implementation.
+
+![Process Logic](trying_self_hosted_IR/6_process_logic.png)
+
 **Author:** Brettlee 
