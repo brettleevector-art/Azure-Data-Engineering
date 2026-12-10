@@ -718,4 +718,114 @@ Verified that the pipeline returned `Minor` through the False branch.
 
 ![Minor Output](Using_if_condition/10_output_recieved_as_minor.png)
 
+---
+
+## 13. Connecting Azure Data Lake Storage Gen2 to Databricks – Authentication Methods
+
+Explored different methods of connecting Azure Data Lake Storage Gen2 (ADLS Gen2) with Azure Databricks to access and read files stored in Azure Storage. Implemented authentication using a Storage Account Access Key and a Microsoft Entra ID Service Principal.
+
+### Method 1 – Storage Account Access Key
+
+Configured an ADLS Gen2 storage connection using the Storage Account Access Key, Azure Key Vault, and Azure Databricks.
+
+#### 1. Creating Azure Resources
+
+**1. Creating the Required Resources**
+
+Created the Azure resources required for the ADLS Gen2 and Databricks integration.
+
+![Creating Resources](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/1_create_resources.png)
+
+**2. Creating the Databricks Workspace**
+
+Created an Azure Databricks workspace for the integration.
+
+![Databricks Workspace](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/2_create_workspace_in_databricks.png)
+
+**3. Uploading Data to ADLS Gen2**
+
+Uploaded the required data files into a container inside the ADLS Gen2 storage account.
+
+![Uploading Data](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/3_drop_your_data_in_container_inside_adls_storage-account.png)
+
+**4. Retrieving the ADLS Gen2 File Path**
+
+Retrieved the file path required to access the stored data from Databricks.
+
+![ADLS File Path](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/4_fetching_adls_file_path.png)
+
+#### 2. Configuring Authentication and Access
+
+**5. Retrieving the Storage Account Access Key**
+
+Accessed the storage account to retrieve its access key for authentication.
+
+![Storage Access Key](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/5_getting_the_access_key.png)
+
+**6. Storing the Access Key in Azure Key Vault**
+
+Created a secret in Azure Key Vault and stored the Storage Account Access Key.
+
+![Key Vault Secret](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/6_create_secret_in_key_vault_and_drop_the_access_key_in_it.png)
+
+**7. Assigning Storage Permissions**
+
+Configured the Storage Blob Data Contributor role to provide the required access to the storage account.
+
+![Storage Role Assignment](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/7_create_storage_blob_data_contributor_access.png)
+
+**8. Creating a Databricks Cluster**
+
+Created a Databricks cluster to execute the notebook and access the ADLS Gen2 data.
+
+![Databricks Cluster](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/8_create_cluster_in_databricks.png)
+
+**9. Configuring the Storage Connection**
+
+Configured the authentication settings in Databricks to establish the connection with ADLS Gen2.
+
+![Storage Configuration](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/9_configure.png)
+
+#### 3. Reading Data in Databricks
+
+**10. Reading Data from ADLS Gen2**
+
+Accessed and read the stored data from ADLS Gen2 through the Databricks notebook.
+
+![Reading Data](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_1_Storage_Account_Access_Key/10_read_data.png)
+
+---
+
+### Method 2 – Service Principal Authentication
+
+Explored authentication using a Microsoft Entra ID Service Principal to connect Azure Databricks with ADLS Gen2.
+
+#### 1. Registering an Application
+
+**1. Creating an App Registration in Microsoft Entra ID**
+
+Registered a new application in Microsoft Entra ID to create a Service Principal for authentication.
+
+![App Registration](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_2_Service_Principal/1_new-register_in_app_register_in_Microsoft_entra.png)
+
+**2. Creating a Client Secret**
+
+Generated a client secret for the registered application and retrieved its value for authentication configuration.
+
+![Client Secret](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_2_Service_Principal/2_create_client_secret_and_copy-the_value.png)
+
+#### 2. Assigning Permissions and Configuring Databricks
+
+**3. Assigning a Role to the Application**
+
+Configured a role assignment for the registered application to provide the required permissions to access the storage account.
+
+![Role Assignment](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_2_Service_Principal/3_add_role_assignment-for_the-app.png)
+
+**4. Configuring the Notebook Workflow**
+
+Used a Databricks notebook to configure and demonstrate the Service Principal authentication workflow.
+
+![Notebook Workflow](Connecting-ADLS-Gen2-to-Databricks-3-Methods/Method_2_Service_Principal/4_notebook_workflow.png)
+
 **Author:** Brettlee 
